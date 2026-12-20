@@ -9,8 +9,9 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 前往 [Releases](https://github.com/chenr5934-tech/M8-Local-Gallery/releases) 下载最新版：
 
 - 压缩包：`HuwahuwaGallery-v1.0.0-win64.zip`（约 33 MB）
-- 解压后根目录直接包含 `狐哇狐哇Gallery.exe`、`使用说明.txt` 和 `models\` 目录（含放置说明）
-- 双击 `狐哇狐哇Gallery.exe` 即可使用；首次启动会在 exe 同级目录创建空的 `data\` 文件夹
+- 解压后得到总文件夹 `huwahuwa_gallery\`，里面包含 `狐哇狐哇Gallery.exe`、`使用说明.txt` 和 `models\` 目录（含 `放置说明.txt`）
+- 进入 `huwahuwa_gallery\` 双击 `狐哇狐哇Gallery.exe` 即可使用；首次启动会在 exe 同级目录创建空的 `data\` 文件夹
+- 后续下载的模型和 Python 环境都请放在这个 `huwahuwa_gallery\` 文件夹里面（`models\` 与 `.venv-tagger\`），不要安装到系统 Python 或其它目录
 - 系统要求：Windows 10 / 11 x64，需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）
 
 > 安装包不包含任何画作、OC、提示词、配方、API Key 或本机设置，也无需从原项目复制任何文件。下面预览图中的画作、OC 与暂存记录均为演示用原创素材，不随安装包附带。
@@ -44,10 +45,12 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 
 ![超分设置与图源选择](docs/previews/upscale-settings.png)
 
-### 可选 AI 组件下载引导
-语义搜索与 PixAI 本地反推为可选组件，不随安装包附带。首次进入时如果缺少组件会自动弹窗提示下载，优先提供 ModelScope / hf-mirror 国内镜像与放置路径；核心功能不受影响。
+### 可选 AI 组件下载引导与三项状态
+语义搜索与 PixAI 本地反推为可选组件，不随安装包附带。首次进入时如果缺少组件会自动弹窗提示下载，优先提供 ModelScope / hf-mirror 国内镜像与放置路径；「AI 设置」顶部的「本地可选组件状态（三项）」也会分别列出语义搜索模型、PixAI Tagger 模型和 Python 推理环境的状态，并可点「下载可选模型」重新打开弹窗。下载和安装的东西都请放在 `huwahuwa_gallery\` 目录里，不要安装到系统或其它目录。
 
 ![下载可选 AI 组件](docs/previews/optional-models.png)
+
+![AI 设置中的三项组件状态](docs/previews/ai-settings.png)
 
 ## 主要功能
 
@@ -64,13 +67,13 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 
 ## 可选 AI 组件（不随安装包附带）
 
-以下组件体积较大，安装包不包含；程序会自动在 exe 同级目录和上一级目录查找。缺少时只影响对应的 AI 功能，其余功能照常使用；首次进入时的弹窗和「AI 设置」里的「下载可选模型」都提供同样的下载地址与放置路径。
+以下组件体积较大，安装包不包含；程序会自动在 `huwahuwa_gallery\` 目录内查找。缺少时只影响对应的 AI 功能，其余功能照常使用。后续下载的模型和 Python 环境请统一放在 `huwahuwa_gallery\` 文件夹里，不要安装到系统 Python 或其它目录；首次进入时的弹窗和「AI 设置」里的「下载可选模型」都提供同样的下载地址与放置路径。
 
-| 组件 | 用途 | 大小 | 国内镜像 | 放置位置 |
+| 组件 | 用途 | 大小 | 国内镜像 | 放置位置（在 `huwahuwa_gallery\` 内） |
 | --- | --- | --- | --- | --- |
 | 语义搜索模型 Qwen3-Embedding-0.6B | 按意思搜索画作、OC、提示词和配方 | 约 1.2GB | [ModelScope](https://modelscope.cn/models/Qwen/Qwen3-Embedding-0.6B) / [hf-mirror](https://hf-mirror.com/Qwen/Qwen3-Embedding-0.6B) | `models\embedding\Qwen3-Embedding-0.6B\` |
 | PixAI Tagger v1.0 | 画作详情里的本地 AI 反推打标 | 约 1.9GB | [ModelScope](https://modelscope.cn/models/pixai-labs/pixai-tagger-v1.0) / [hf-mirror](https://hf-mirror.com/pixai-labs/pixai-tagger-v1.0) | `models\pixai\pixai-labs_pixai-tagger-v1.0\` |
-| Python 推理环境 | 以上两项共用：Python 3.12 + CUDA 版 PyTorch，再安装 `transformers==4.57.6`、`timm` | - | pip 可优先使用 [清华镜像](https://pypi.tuna.tsinghua.edu.cn/simple) | exe 同级 `.venv-tagger\`，或在「AI 设置」填写 Python 路径 |
+| Python 推理环境 | 以上两项共用：Python 3.12 + CUDA 版 PyTorch，再安装 `transformers==4.57.6`、`timm` | - | pip 可优先使用 [清华镜像](https://pypi.tuna.tsinghua.edu.cn/simple) | `.venv-tagger\` |
 
 模型目录需要保留仓库中的全部文件（语义模型至少包含 `config.json`、`model.safetensors`、`tokenizer.json` 等；PixAI Tagger 至少包含 `config.json`、`model.safetensors`、`tagger_pipeline.py` 等）。放好后在弹窗里点「重新检测」即可识别，无需重装。
 
