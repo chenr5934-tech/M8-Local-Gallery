@@ -8,10 +8,10 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 
 前往 [Releases](https://github.com/chenr5934-tech/M8-Local-Gallery/releases) 下载最新版：
 
-- 压缩包：`HuwahuwaGallery-v1.4.0-win64.zip`（约 34.5 MB）
+- 压缩包：`HuwahuwaGallery-v1.4.1-win64.zip`（约 34.5 MB）
 - 解压后得到总文件夹 `huwahuwa_gallery\`，里面包含 `狐哇狐哇Gallery.exe`、`使用说明.txt` 和 `models\` 目录（含 `放置说明.txt`）
 - 进入 `huwahuwa_gallery\` 双击 `狐哇狐哇Gallery.exe` 即可使用；首次启动会在 exe 同级目录创建空的 `data\` 文件夹
-- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。已经是 v1.2.0 / v1.3.0 的用户直接在软件里检测更新即可升级到 v1.4.0；之前下载过 v1.0.0 的用户请手动下载 v1.4.0，把 `狐哇狐哇Gallery.exe` 和 `使用说明.txt` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
+- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。已经是 v1.2.0 / v1.3.0 / v1.4.0 的用户直接在软件里检测更新即可升级到 v1.4.1；之前下载过 v1.0.0 的用户请手动下载 v1.4.1，把 `狐哇狐哇Gallery.exe` 和 `使用说明.txt` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
 - 后续下载的模型和 Python 环境都请放在这个 `huwahuwa_gallery\` 文件夹里面（`models\` 与 `.venv-tagger\`），不要安装到系统 Python 或其它目录
 - 系统要求：Windows 10 / 11 x64，需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）
 
@@ -30,9 +30,17 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 ![OC 角色](docs/previews/characters.png)
 
 ### 生图控制台（本地 ComfyUI / NovelAI）
-支持 Checkpoint 标准文生图与扩散模型文生图，可挂载 LoRA、查看降噪过程预览；本地 ComfyUI 还支持可选的双采放大（ComfyUI 原生 LatentUpscale 节点）：勾选后可调放大倍率、二采重绘幅度、二采步数与放大方式，两种工作流都可用，不依赖外部插件。生图结果单独保存在生图区，选好分级后手动推送到画廊。
+支持 Checkpoint 标准文生图与扩散模型文生图，可挂载 LoRA、查看降噪过程预览；本地 ComfyUI 还支持可选的双采放大（ComfyUI 原生 LatentUpscale 节点）：勾选后可调放大倍率、二采重绘幅度、二采步数与放大方式，两种工作流都可用，不依赖外部插件。生图结果单独保存在生图区，选好分级后手动推送到画廊。本地 ComfyUI 的输出会归档到 ComfyUI 的 `output\huwahuwa-gallery\YYYY-MM-DD\` 下，并按「直出 / 双采 / 超分」分文件夹。
 
 ![生图控制台](docs/previews/generate.png)
+
+### ComfyUI 输出归档（v1.4.1）
+本地 ComfyUI 的输出不再平铺在 `output` 根目录，而是统一放到 ComfyUI 的 `output\huwahuwa-gallery\YYYY-MM-DD\` 下，再按类型分「直出」「双采」「超分」：
+- 直出：`直出\huwahuwa_<任务ID>`
+- 双采：`双采\huwahuwa_2pass_<任务ID>`
+- 超分：`超分\huwahuwa_up_<任务ID>`
+
+ComfyUI 会自动追加 `_00001_` 这类序号；之前已经平铺在 `output` 根目录的旧文件不会被自动移动，程序自己的 `data\` 目录也不受影响。
 
 ### LoRA 卡片库与 NovelAI 增强（v1.1.0）
 - **LoRA 卡片库**：在生图控制台「LoRA 挂载」标题栏打开，读取 ComfyUI-Lora-Manager 插件已经整理好的 `.metadata.json`、预览图和 LoRA 配方；卡片页支持搜索、只看收藏、标签 / 触发词 / 备注 / Civitai 链接，左侧有按本地 LoRA 目录树展示的目录索引（可展开折叠、按目录筛选）；「LoRA 配方」页可套用整套配方（提示词、LoRA、底模 / 扩散模型、步数、CFG、尺寸、采样器）或只带入 LoRA，再返回生图页。没有安装 ComfyUI-Lora-Manager 时只提示在 ComfyUI 里安装启用并扫描，程序不替用户安装插件，原先生图页的简易 LoRA 搜索仍可用。
@@ -86,6 +94,7 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 - **生图控制台**：本地 ComfyUI 与 NovelAI 接口，后台任务、降噪预览、配方套用与 LoRA 挂载；本地 ComfyUI 支持可选的双采放大（原生 LatentUpscale 节点，不依赖外部插件）；支持 LoRA 卡片库（含目录索引与配方套用）。
 - **NovelAI 增强**：画风参考 / 角色参考（Precise Reference）与剩余额度监控。
 - **生图暂存与超分放大**：生图与画廊隔离，原图区 / 超分结果区双区管理；独立超分页与结果 / 对比模式。
+- **ComfyUI 输出归档**：本地 ComfyUI 输出按日期与「直出 / 双采 / 超分」分类存到 `output\huwahuwa-gallery\` 子文件夹。
 - **图片工坊**：分段裁剪、分段遮挡、宫格拼图、贴纸遮挡（7 张内置贴纸 + 导入抠图）、文字与画笔；在浏览器本地处理，不上传、不改动原图或画廊。
 - **混淆图与 APNG 动图合成**：小番茄混淆 / 解混淆（与原版算法逐字节互通）；APNG 动图合成（首图定尺寸，后续帧自动缩放，可调停留时间 / 缩放方式 / 输出尺寸 / 循环次数）。
 - **版本与更新**：设置页内置检测更新、一键更新、SHA256 校验、自动重启与失败回滚；个人数据与模型不会被覆盖。
