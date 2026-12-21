@@ -8,10 +8,10 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 
 前往 [Releases](https://github.com/chenr5934-tech/M8-Local-Gallery/releases) 下载最新版：
 
-- 压缩包：`HuwahuwaGallery-v1.2.0-win64.zip`（约 33 MB）
+- 压缩包：`HuwahuwaGallery-v1.3.0-win64.zip`（约 33 MB）
 - 解压后得到总文件夹 `huwahuwa_gallery\`，里面包含 `狐哇狐哇Gallery.exe`、`使用说明.txt` 和 `models\` 目录（含 `放置说明.txt`）
 - 进入 `huwahuwa_gallery\` 双击 `狐哇狐哇Gallery.exe` 即可使用；首次启动会在 exe 同级目录创建空的 `data\` 文件夹
-- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。之前下载过 v1.0.0 的用户请手动下载 v1.2.0，把 `狐哇狐哇Gallery.exe` 和 `使用说明.txt` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
+- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。已经是 v1.2.0 的用户直接在软件里检测更新即可升级到 v1.3.0；之前下载过 v1.0.0 的用户请手动下载 v1.3.0，把 `狐哇狐哇Gallery.exe` 和 `使用说明.txt` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
 - 后续下载的模型和 Python 环境都请放在这个 `huwahuwa_gallery\` 文件夹里面（`models\` 与 `.venv-tagger\`），不要安装到系统 Python 或其它目录
 - 系统要求：Windows 10 / 11 x64，需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）
 
@@ -38,6 +38,11 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 - **LoRA 卡片库**：在生图控制台「LoRA 挂载」标题栏打开，读取 ComfyUI-Lora-Manager 插件已经整理好的 `.metadata.json`、预览图和 LoRA 配方；卡片页支持搜索、只看收藏、标签 / 触发词 / 备注 / Civitai 链接，左侧有按本地 LoRA 目录树展示的目录索引（可展开折叠、按目录筛选）；「LoRA 配方」页可套用整套配方（提示词、LoRA、底模 / 扩散模型、步数、CFG、尺寸、采样器）或只带入 LoRA，再返回生图页。没有安装 ComfyUI-Lora-Manager 时只提示在 ComfyUI 里安装启用并扫描，程序不替用户安装插件，原先生图页的简易 LoRA 搜索仍可用。
 - **NovelAI 画风 / 角色参考**：NovelAI 模型下方可上传画风参考（Vibe Transfer，V3 / V4 / V4.5，最多 16 张）与角色参考（Precise Reference，仅 V4.5 Full / Curated，最多 4 张，可选角色 + 画风 / 仅画风 / 仅角色）；支持强度、保真度和参考图库管理，两类参考互斥，V5 不支持参考图。
 - **NovelAI 剩余额度监控**：生图页顶部显示 Anlas 余额、V5 配额剩余百分比、快速生成次数、订阅到期与训练步数；生成结束自动刷新，读取不消耗 Anlas。
+
+### 独立反推页与提示词推送（v1.3.0）
+左侧栏新增「反推」入口：上传、拖入或 Ctrl+V 粘贴一张图片即可，图片只在本次处理中使用，**不会存入画廊**。先用本地 PixAI Tagger v1.0 输出标签，需要时再用 AI 扩写；标签和扩写结果都可复制。结果区点「推送到生图创作区」可选 **本地 ComfyUI** 或 **NovelAI**，把当前正向提示词（有扩写结果优先用扩写，否则用反推标签）带入生图控制台并切换到对应渠道，只替换正向提示词，其他草稿设置保持不变。
+
+![独立反推页](docs/previews/tag.png)
 
 ### 生图暂存（原图区 / 超分结果区）
 生图暂存和画廊分开，分成原图区与超分结果区，各自支持待决定 / 已推送 / 全部筛选；未推送的图不会进入画廊、搜索或收藏。
@@ -73,9 +78,9 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 - **生图暂存与超分放大**：生图与画廊隔离，原图区 / 超分结果区双区管理；独立超分页与结果 / 对比模式。
 - **版本与更新**：设置页内置检测更新、一键更新、SHA256 校验、自动重启与失败回滚；个人数据与模型不会被覆盖。
 - **站外画廊**：Danbooru / Gelbooru / 法典图鉴 / 原典AI图鉴。
-- **AI 反推与扩写**：本地 PixAI Tagger v1.0 反推打标；任意 OpenAI 兼容 LLM 扩写与一键起名。
+- **AI 反推与扩写**：本地 PixAI Tagger v1.0 反推打标；任意 OpenAI 兼容 LLM 扩写与一键起名；独立「反推」页即用即走、不存入画廊，可把正向提示词一键推送到本地 ComfyUI 或 NovelAI。
 - **语义互补搜索**：本地 Qwen3-Embedding-0.6B 按意思补充搜索画作、OC、提示词和配方。
-- **个性化**：日间 / 夜间主题、预设与自定义背景、侧栏 9 个入口自定义排序、移动端底部导航。
+- **个性化**：日间 / 夜间主题、预设与自定义背景、侧栏 10 个入口自定义排序、移动端底部导航。
 - **数据都在本机**：画作、OC、提示词、配方、API Key 与设置只保存在 exe 同级的 `data\` 文件夹，可整体复制用于备份或迁移。
 
 ## 可选 AI 组件（不随安装包附带）
@@ -85,7 +90,7 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 | 组件 | 用途 | 大小 | 国内镜像 | 放置位置（在 `huwahuwa_gallery\` 内） |
 | --- | --- | --- | --- | --- |
 | 语义搜索模型 Qwen3-Embedding-0.6B | 按意思搜索画作、OC、提示词和配方 | 约 1.2GB | [ModelScope](https://modelscope.cn/models/Qwen/Qwen3-Embedding-0.6B) / [hf-mirror](https://hf-mirror.com/Qwen/Qwen3-Embedding-0.6B) | `models\embedding\Qwen3-Embedding-0.6B\` |
-| PixAI Tagger v1.0 | 画作详情里的本地 AI 反推打标 | 约 1.9GB | [ModelScope](https://modelscope.cn/models/pixai-labs/pixai-tagger-v1.0) / [hf-mirror](https://hf-mirror.com/pixai-labs/pixai-tagger-v1.0) | `models\pixai\pixai-labs_pixai-tagger-v1.0\` |
+| PixAI Tagger v1.0 | 画作详情与独立「反推」页的本地 AI 反推打标 | 约 1.9GB | [ModelScope](https://modelscope.cn/models/pixai-labs/pixai-tagger-v1.0) / [hf-mirror](https://hf-mirror.com/pixai-labs/pixai-tagger-v1.0) | `models\pixai\pixai-labs_pixai-tagger-v1.0\` |
 | Python 推理环境 | 以上两项共用：Python 3.12 + CUDA 版 PyTorch，再安装 `transformers==4.57.6`、`timm` | - | pip 可优先使用 [清华镜像](https://pypi.tuna.tsinghua.edu.cn/simple) | `.venv-tagger\` |
 
 模型目录需要保留仓库中的全部文件（语义模型至少包含 `config.json`、`model.safetensors`、`tokenizer.json` 等；PixAI Tagger 至少包含 `config.json`、`model.safetensors`、`tagger_pipeline.py` 等）。放好后在弹窗里点「重新检测」即可识别，无需重装。
