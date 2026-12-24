@@ -2,16 +2,17 @@
 
 一个只属于你的本地创作收藏馆：把生成的图片、OC 档案、提示词和配方都收进来。界面是奶油系二次元绘本风，所有内容保存在本机，不需要账号，核心功能无需联网。
 
-Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系统 Edge WebView2，不打开浏览器、没有命令行黑框）。本仓库用于发布安装包与预览图。
+Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系统 Edge WebView2，不打开浏览器、没有命令行黑框）。本仓库用于发布安装包、预览图与对应源码附件。
 
 ## 下载
 
 前往 [Releases](https://github.com/chenr5934-tech/M8-Local-Gallery/releases) 下载最新版：
 
-- 压缩包：`HuwahuwaGallery-v1.4.1-win64.zip`（约 34.5 MB）
-- 解压后得到总文件夹 `huwahuwa_gallery\`，里面包含 `狐哇狐哇Gallery.exe`、`使用说明.txt` 和 `models\` 目录（含 `放置说明.txt`）
+- 压缩包：`HuwahuwaGallery-v1.5.0-win64.zip`（约 34.7 MB）
+- 对应源码：`HuwahuwaGallery-v1.5.0-source.zip`（约 16.3 MB，GPL-3.0 对应源码，同样放在该 Release 的附件里）
+- 解压后得到总文件夹 `huwahuwa_gallery\`，里面包含 `狐哇狐哇Gallery.exe`、`使用说明.txt`、`LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `models\` 目录（含 `放置说明.txt`）
 - 进入 `huwahuwa_gallery\` 双击 `狐哇狐哇Gallery.exe` 即可使用；首次启动会在 exe 同级目录创建空的 `data\` 文件夹
-- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。已经是 v1.2.0 / v1.3.0 / v1.4.0 的用户直接在软件里检测更新即可升级到 v1.4.1；之前下载过 v1.0.0 的用户请手动下载 v1.4.1，把 `狐哇狐哇Gallery.exe` 和 `使用说明.txt` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
+- 从 v1.2.0 起，软件内置「检测更新 / 一键更新」：右上角「背景与设置 → 版本与更新」可以检查新版本并自动下载、校验、覆盖程序文件、重启；不会改动 `data\`、`models\` 和 `.venv-tagger\`。已经是 v1.2.0 / v1.3.0 / v1.4.0 / v1.4.1 的用户直接在软件里检测更新即可升级到 v1.5.0（v1.4.1 的旧更新器会更新 exe、`使用说明.txt` 与 `models\放置说明.txt`，新版说明末尾已附 GPL 许可全文；`LICENSE` 与 `THIRD_PARTY_NOTICES.md` 随新安装包和之后的更新提供）；之前下载过 v1.0.0 的用户请手动下载 v1.5.0，把 `狐哇狐哇Gallery.exe`、`使用说明.txt`、`LICENSE`、`THIRD_PARTY_NOTICES.md` 覆盖进原来的 `huwahuwa_gallery\` 文件夹即可（保留 `data\` 与 `models\`，不要删）；之后就能在软件里一键更新。
 - 后续下载的模型和 Python 环境都请放在这个 `huwahuwa_gallery\` 文件夹里面（`models\` 与 `.venv-tagger\`），不要安装到系统 Python 或其它目录
 - 系统要求：Windows 10 / 11 x64，需要 Microsoft Edge WebView2 Runtime（Windows 11 已内置）
 
@@ -41,6 +42,11 @@ Windows 桌面版，单文件 exe，双击直接打开桌面窗口（内嵌系�
 - 超分：`超分\huwahuwa_up_<任务ID>`
 
 ComfyUI 会自动追加 `_00001_` 这类序号；之前已经平铺在 `output` 根目录的旧文件不会被自动移动，程序自己的 `data\` 目录也不受影响。
+
+### 元数据管理（v1.5.0）
+左侧新增「元数据管理」入口（排在「混淆图」后面）：把本地放 AI 图片的文件夹当作图库扫描，读取图片里自带的生成参数（NovelAI、ComfyUI、WebUI / A1111 / Forge、SwarmUI、Fooocus、InvokeAI、Draw Things、Easy Diffusion、Midjourney，以及 NovelAI 像素隐写），按来源、模型系列、子文件夹、时间、星标筛选，支持 `pink hair, -nsfw`、`"完整标签"` 搜索语法和正 / 负向范围；可找相似图（含旋转 / 翻转，可调阈值）、相同的图（没有参数的图会借用同图参数）、同提示词分组、小番茄混淆图自动还原显示、占位规则过滤、回收站（1 天内可还原）、星标、常用筛选、拖入图片看参数并找相似图、导出带参数 PNG。搜索框可在关键词与语义之间切换，语义检索复用本机 Qwen3-Embedding-0.6B 模型，元数据向量索引单独保存。详情里每条 LoRA 都能在 CivArchive（civitaiarchive.com）一键检索并跳转到匹配模型页；全部在本机处理，不改动原图或画廊数据。
+
+![元数据管理](docs/previews/metadata.png)
 
 ### LoRA 卡片库与 NovelAI 增强（v1.1.0）
 - **LoRA 卡片库**：在生图控制台「LoRA 挂载」标题栏打开，读取 ComfyUI-Lora-Manager 插件已经整理好的 `.metadata.json`、预览图和 LoRA 配方；卡片页支持搜索、只看收藏、标签 / 触发词 / 备注 / Civitai 链接，左侧有按本地 LoRA 目录树展示的目录索引（可展开折叠、按目录筛选）；「LoRA 配方」页可套用整套配方（提示词、LoRA、底模 / 扩散模型、步数、CFG、尺寸、采样器）或只带入 LoRA，再返回生图页。没有安装 ComfyUI-Lora-Manager 时只提示在 ComfyUI 里安装启用并扫描，程序不替用户安装插件，原先生图页的简易 LoRA 搜索仍可用。
@@ -95,13 +101,14 @@ ComfyUI 会自动追加 `_00001_` 这类序号；之前已经平铺在 `output` 
 - **NovelAI 增强**：画风参考 / 角色参考（Precise Reference）与剩余额度监控。
 - **生图暂存与超分放大**：生图与画廊隔离，原图区 / 超分结果区双区管理；独立超分页与结果 / 对比模式。
 - **ComfyUI 输出归档**：本地 ComfyUI 输出按日期与「直出 / 双采 / 超分」分类存到 `output\huwahuwa-gallery\` 子文件夹。
+- **元数据管理**：本地图片文件夹扫描与生成参数读取（NovelAI / ComfyUI / WebUI / 其它 AI / 隐写参数），提示词搜索、模型系列 / NAI 生成方式 / 文件夹 / 时间 / 星标筛选，相似图、相同的图借参数、同提示词、小番茄混淆图还原、占位图过滤、回收站、常用筛选、拖入识别、带参数 PNG 导出；LoRA 在 CivArchive 一键检索与跳转；语义检索复用本机 Qwen3-Embedding-0.6B。
 - **图片工坊**：分段裁剪、分段遮挡、宫格拼图、贴纸遮挡（7 张内置贴纸 + 导入抠图）、文字与画笔；在浏览器本地处理，不上传、不改动原图或画廊。
 - **混淆图与 APNG 动图合成**：小番茄混淆 / 解混淆（与原版算法逐字节互通）；APNG 动图合成（首图定尺寸，后续帧自动缩放，可调停留时间 / 缩放方式 / 输出尺寸 / 循环次数）。
 - **版本与更新**：设置页内置检测更新、一键更新、SHA256 校验、自动重启与失败回滚；个人数据与模型不会被覆盖。
 - **站外画廊**：Danbooru / Gelbooru / 法典图鉴 / 原典AI图鉴。
 - **AI 反推与扩写**：本地 PixAI Tagger v1.0 反推打标；任意 OpenAI 兼容 LLM 扩写与一键起名；独立「反推」页即用即走、不存入画廊，可把正向提示词一键推送到本地 ComfyUI 或 NovelAI。
-- **语义互补搜索**：本地 Qwen3-Embedding-0.6B 按意思补充搜索画作、OC、提示词和配方。
-- **个性化**：日间 / 夜间主题、预设与自定义背景、侧栏 12 个入口自定义排序、移动端底部导航。
+- **语义互补搜索**：本地 Qwen3-Embedding-0.6B 按意思补充搜索画作、OC、提示词和配方；元数据管理也支持用同一个模型按意思找图。
+- **个性化**：日间 / 夜间主题、预设与自定义背景、侧栏 13 个入口自定义排序、移动端底部导航。
 - **数据都在本机**：画作、OC、提示词、配方、API Key 与设置只保存在 exe 同级的 `data\` 文件夹，可整体复制用于备份或迁移。
 
 ## 可选 AI 组件（不随安装包附带）
@@ -123,7 +130,7 @@ ComfyUI 会自动追加 `_00001_` 这类序号；之前已经平铺在 `output` 
 - 生图控制台需要本机已启动 ComfyUI（默认 `http://127.0.0.1:8188`）或填写 NovelAI API Key；超分放大使用 ComfyUI 的 `models/upscale_models` 放大模型。
 - API Key 只保存在本机数据目录，不会回显到页面，也不会写入日志。
 - exe 没有代码签名，如果 Windows 弹出 SmartScreen 提示，点「更多信息」→「仍要运行」。
-- 本仓库只发布安装包与预览资料，不包含程序源码。
+- 本仓库发布安装包、预览资料与 Release 附件中的对应源码。程序按 GPL-3.0 分发，对应源码以 `HuwahuwaGallery-v1.5.0-source.zip` 形式附在 Release 中；`LICENSE` 与 `THIRD_PARTY_NOTICES.md` 也随安装包附带。
 
 ## 素材与许可
 
@@ -131,4 +138,5 @@ ComfyUI 会自动追加 `_00001_` 这类序号；之前已经平铺在 `output` 
 - 字体：ZCOOL KuaiLe 与 Fredoka，SIL Open Font License 1.1，自托管打包，离线可用。
 - 图标：Phosphor Icons，MIT。
 - 预览插画：使用图像生成工具为界面预览新生成的演示素材，不随安装包附带。
+- 许可：本项目按 GPL-3.0 分发；元数据管理的部分功能与规则移植 / 改编自 Kokomi-AI-Image-Finder（https://github.com/kokomichanchan/Kokomi-AI-Image-Finder ，Copyright kokomichanchan，GPL-3.0），未复制其图标或图片素材。
 - 你上传的图片、OC、提示词与配方：版权归你所有，只保存在本机数据目录。
